@@ -21,6 +21,8 @@ Everything here is fictional. The **Antara Conference at Harvard 2027** is about
 - One email to the hotel with every change it needs
 - A list of decisions for a human, with context and options
 - A run-of-show and a volunteer schedule that passes all the rules
+- A ranked list of what needs a person first (`priorities.md`), with what to do and the drafts that go with each item
+- A plain-text run of show (`run_of_show.txt`) ready to paste into an email to the team
 - A step-by-step log of every tool call, for the viewer page
 
 Draft mode is the default. Send mode only "sends" messages that are safe to send without a human (see `AGENT_SPEC.md`).
@@ -40,7 +42,7 @@ Live demo: copy `data/demo/027.txt` into `data/inbox/` and run `python agent.py`
 ## Latest run
 `outputs/` holds the final run: the 26 emails plus the demo flight change, run in send mode. Five reminders went to the (simulated) outbox and eleven messages stayed drafts, each held for a stated rule. All 59 volunteer slots are filled with zero rule violations. Score: 91.5/100 (`outputs/eval_report.json`).
 
-To see it without running anything, open `viewer/index.html` in a browser. It shows the tracker, the decisions left for a person, every message, the schedule, and a step-by-step replay of all 311 tool calls.
+To see it without running anything, open `viewer/index.html` in a browser. It opens on what needs a person first, then has tabs for the tracker, the decisions left for a person, every message, the schedule, and a step-by-step replay of all 311 tool calls.
 
 ## Repo map
 ```
@@ -54,3 +56,9 @@ eval/                    answer key + evaluator (agent can't read)
 outputs/                 latest run
 viewer/                  results viewer page
 ```
+
+## Version 2 (after classmate feedback)
+Five classmates reviewed the first version. Their main suggestions were to reduce information overload, highlight the most urgent items that need a person, and make the run of show easier to send out. Changes:
+- The agent now ends every run by writing `outputs/priorities.md`: open decisions grouped and ranked (decide now, handle today, before the deadline, check the agent's fix, for your information), each with what to do and the drafts ready for it. This runs in plain Python (`tools/briefing.py`) so the ranking is consistent.
+- It also writes `outputs/run_of_show.txt`, one block per session, ready to paste into an email.
+- The viewer opens on a short "What needs you first" page. Details sit in tabs; the replay and evaluation moved under "How it works". Every draft and the run of show have copy buttons.

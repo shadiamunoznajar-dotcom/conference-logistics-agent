@@ -142,7 +142,14 @@ def main(argv=None):
         instructions = (root / 'prompts' / 'system_prompt.md').read_text(encoding='utf-8') + '\n' + RUNTIME_INSTRUCTIONS
         client = OpenAI(api_key=key, base_url='https://api.openai.com/v1', timeout=120, max_retries=2)
         run_loop(client, model, engine, instructions)
+        # Rank what still needs a person and write a sendable run of show.
+        # Plain Python, so the ranking is the same on every run.
+        sys.path.insert(0, str(root / 'tools'))
+        import briefing
+        items = briefing.main(str(root / 'outputs'))
         print((root / 'outputs' / 'run_summary.md').read_text(encoding='utf-8'))
+        if items:
+            print(f'{len(items)} things need a person. Start with: {items[0]["title"]} (see outputs/priorities.md)')
         return 0
     except Exception as exc:
         if isinstance(exc, Refusal):
